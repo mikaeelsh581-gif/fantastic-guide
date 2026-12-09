@@ -1,0 +1,32 @@
+name: NickBook
+version: 1.5.0
+main: com.mikaeel.nickbook.NickBookPlugin
+author: Mikaeel
+softdepend: [PlaceholderAPI, LuckPerms, TAB, LPC]
+commands:
+  nick:
+    description: Open nickname setup or reset your nickname
+    usage: /nick [reset|custom|check|list]
+    aliases: [nickname]
+  realname:
+    description: Check the real username behind a nicked player (Admin/Developer)
+    usage: /realname [nick|list]
+    aliases: [rn, nickcheck, checknick, nicklist]
+permissions:
+  nickbook.use:
+    default: true
+  nickbook.custom:
+    description: Allow entering a custom nickname via GUI book, Sign GUI, or chat
+    default: true
+  nickbook.see.real:
+    description: See and target real usernames of nicked players in commands
+    default: op
+  nickbook.admin:
+    description: Admin access to check real names of nicked players (/realname, /nick check, /nick list)
+    default: op
+  nickbook.developer:
+    description: Developer access to NickBook admin lookup commands and real-name visibility
+    default: op
+    children:
+      nickbook.admin: true
+      nickbook.see.real: true
